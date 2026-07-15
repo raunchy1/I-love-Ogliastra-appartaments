@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --color-limestone: #fbf7ef;
+  --color-ink: #211c14;
+  --color-terracotta: #c9762e;
+  --color-terracotta-dark: #a9611f;
+  --color-lemon-leaf: #7a8b6f;
+  --color-lemon-leaf-dark: #5f6e56;
+  --color-muted: #8a8072;
+  --color-card: #f5efe1;
+  --color-border: #e4d9c3;
+
+  --background: var(--color-limestone);
+  --foreground: var(--color-ink);
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-limestone: var(--color-limestone);
+  --color-ink: var(--color-ink);
+  --color-terracotta: var(--color-terracotta);
+  --color-terracotta-dark: var(--color-terracotta-dark);
+  --color-lemon-leaf: var(--color-lemon-leaf);
+  --color-lemon-leaf-dark: var(--color-lemon-leaf-dark);
+  --color-muted: var(--color-muted);
+  --color-card: var(--color-card);
+  --color-border: var(--color-border);
+
+  --font-serif: var(--font-fraunces), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "JetBrains Mono", monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --animate-fade-up: fade-up 0.8s ease-out forwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+body {
+  background: var(--color-limestone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-terracotta);
+  color: var(--color-limestone);
+}
